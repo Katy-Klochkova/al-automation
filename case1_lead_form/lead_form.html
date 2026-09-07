@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тестовая форма заявки</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; }
+    input, textarea { width: 100%; padding: 8px; margin: 6px 0; box-sizing: border-box; }
+    button { padding: 10px 20px; background: #2b6cb0; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Оставить заявку</h2>
+  <form id="leadForm">
+    <input name="name" placeholder="Имя" required>
+    <input name="phone" placeholder="Телефон" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <textarea name="message" placeholder="Сообщение"></textarea>
+    <button type="submit">Отправить</button>
+  </form>
+  <p id="status"></p>
+  <script>
+    // Замените на URL своего webhook из Make (Webhooks -> Custom webhook)
+    const WEBHOOK_URL = 'https://hook.eu2.make.com/XXXXXXXX';
+
+    const form = document.getElementById('leadForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      document.getElementById('status').innerText = res.ok ? 'Заявка отправлена' : 'Ошибка';
+      if (res.ok) form.reset();
+    });
+  </script>
+</body>
+</html>

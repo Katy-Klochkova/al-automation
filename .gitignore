@@ -1,0 +1,6 @@
+.env
+config.env
+state.json
+__pycache__/
+*.pyc
+screencast.mp4
